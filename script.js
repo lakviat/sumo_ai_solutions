@@ -336,9 +336,11 @@
     );
     document.body.classList.toggle("is-modal-open", isOpen);
     const pageShell = $(".page-shell");
-    if (pageShell) pageShell.inert = isOpen;
-    const mobileCta = $("[data-mobile-cta]");
-    if (mobileCta) mobileCta.inert = isOpen;
+    if (pageShell) pageShell.inert = isOpen || document.body.classList.contains("is-nav-open");
+    const header = $("[data-header]");
+    const expert = $(".expert-button");
+    if (header) header.inert = isOpen;
+    if (expert) expert.inert = isOpen || document.body.classList.contains("is-nav-open");
   }
 
   function restoreFocus(element) {
@@ -357,6 +359,7 @@
     if (!consultationModal) return;
 
     const source = event && event.currentTarget;
+    closeNavigation(false);
     consultationReturnFocus = document.activeElement;
 
     if (portfolioPreviewModal && !portfolioPreviewModal.hidden) {
@@ -486,235 +489,155 @@
     }
   }
 
-  /* ---------------------------------------------------------------
-   * Hero showcase: rotates through real projects
-   * ------------------------------------------------------------- */
+  /* Native video and transforms keep motion independent of page rendering. */
+  function closeNavigation(restore) {
+    const toggle = $("[data-menu-toggle]");
+    const nav = $("#primaryNav");
+    if (!toggle || !nav) return;
+    const wasOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+    nav.classList.remove("is-open");
+    document.body.classList.remove("is-nav-open");
+    syncModalState();
+    if (restore && wasOpen) toggle.focus();
+  }
 
-  function initShowcase() {
-    const showcase = $("[data-showcase]");
-    if (!showcase) return;
-    const tabs = $$("[data-showcase-tab]", showcase);
-    const desktops = $$("[data-showcase-desktop]", showcase);
-    const mobiles = $$("[data-showcase-mobile]", showcase);
-    const opener = $("[data-showcase-open]", showcase);
-    const pauseButton = $("[data-showcase-pause]", showcase);
-    let index = 0;
-    let timer = 0;
-    let userPaused = prefersReducedMotion();
-    let hovered = false;
-    let focused = false;
-    let inView = false;
-
-    function stop() {
-      window.clearTimeout(timer);
-      timer = 0;
-    }
-
-    function schedule() {
-      stop();
-      if (userPaused || hovered || focused || !inView || document.hidden || prefersReducedMotion() || document.body.classList.contains("is-modal-open")) return;
-      timer = window.setTimeout(function () { show(index + 1); }, 6000);
-    }
-
-    function syncPauseButton() {
-      if (!pauseButton) return;
-      pauseButton.hidden = prefersReducedMotion();
-      pauseButton.classList.toggle("is-paused", userPaused);
-      pauseButton.setAttribute("aria-label", userPaused ? "Resume project rotation" : "Pause project rotation");
-    }
-
-    function show(nextIndex) {
-      index = (nextIndex + tabs.length) % tabs.length;
-      tabs.forEach(function (tab, i) { tab.setAttribute("aria-pressed", String(i === index)); });
-      desktops.forEach(function (image, i) {
-        image.classList.toggle("is-active", i === index);
-        image.setAttribute("aria-hidden", String(i !== index));
-      });
-      mobiles.forEach(function (image, i) { image.classList.toggle("is-active", i === index); });
-      const selected = tabs[index];
-      $("[data-showcase-title]", showcase).textContent = selected.dataset.title;
-      $("[data-showcase-type]", showcase).textContent = selected.dataset.type;
-      $("[data-showcase-url]", showcase).textContent = selected.dataset.url;
-      opener.setAttribute("aria-label", "Preview " + selected.dataset.title + " website");
-      schedule();
-    }
-
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () {
-        userPaused = true;
-        syncPauseButton();
-        show(i);
-      });
-      tab.addEventListener("keydown", function (event) {
-        const offsets = { ArrowRight: 1, ArrowLeft: -1 };
-        let next = null;
-        if (event.key in offsets) next = (i + offsets[event.key] + tabs.length) % tabs.length;
-        if (event.key === "Home") next = 0;
-        if (event.key === "End") next = tabs.length - 1;
-        if (next === null) return;
-        event.preventDefault();
-        userPaused = true;
-        syncPauseButton();
-        show(next);
-        tabs[next].focus();
-      });
+  function initNavigation() {
+    const toggle = $("[data-menu-toggle]");
+    const nav = $("#primaryNav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", function () {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("is-nav-open", open);
+      syncModalState();
     });
-
-    opener.addEventListener("click", function () {
-      const selected = tabs[index];
-      stop();
-      openPortfolioPreviewModal({
-        dataset: {
-          previewUrl: selected.dataset.live,
-          previewTitle: selected.dataset.title,
-          previewDomain: selected.dataset.url,
-          previewImage: selected.dataset.full
-        }
-      });
-      portfolioReturnFocus = opener;
+    $$("a", nav).forEach(function (link) {
+      link.addEventListener("click", function () { closeNavigation(false); });
     });
+    window.matchMedia("(min-width: 851px)").addEventListener("change", function (event) {
+      if (event.matches) closeNavigation(false);
+    });
+    window.addEventListener("keydown", function (event) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (event.key === "Escape") { closeNavigation(true); return; }
+      if (event.key !== "Tab") return;
+      const controls = $$("a[href], button", $("[data-header]")).filter(function (el) {
+        return el.getClientRects().length > 0;
+      });
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    });
+  }
 
-    if (pauseButton) pauseButton.addEventListener("click", function () {
+  function initHeroVideo() {
+    const video = $("[data-hero-video]");
+    const control = $("[data-motion-toggle]");
+    const label = $("[data-motion-label]");
+    if (!video || !control) return;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let userPaused = prefersReducedMotion() || Boolean(connection && connection.saveData);
+    let inView = true;
+    let playingRequest = false;
+    let failed = false;
+    video.autoplay = false;
+    video.muted = true;
+    video.defaultMuted = true;
+
+    function updateLabel() {
+      const paused = userPaused || failed;
+      control.classList.toggle("is-paused", paused);
+      control.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
+      if (label) label.textContent = paused ? "Play motion" : "Pause motion";
+    }
+
+    async function play() {
+      if (userPaused || !inView || document.hidden || playingRequest || failed) return;
+      if (!video.getAttribute("src")) {
+        video.src = window.matchMedia("(max-width: 700px)").matches
+          ? video.dataset.mobile : video.dataset.desktop;
+      }
+      playingRequest = true;
+      try { await video.play(); }
+      catch (error) {
+        // Low-power mode or autoplay restrictions leave the static poster visible.
+        if (error.name !== "AbortError") userPaused = true;
+      } finally {
+        playingRequest = false;
+        updateLabel();
+        if (userPaused || !inView || document.hidden) video.pause();
+      }
+    }
+    video.addEventListener("playing", function () { video.classList.add("is-playing"); });
+    video.addEventListener("error", function () {
+      failed = true;
+      video.classList.remove("is-playing");
+      control.hidden = true;
+    });
+    control.addEventListener("click", function () {
       userPaused = !userPaused;
-      syncPauseButton();
-      schedule();
+      if (userPaused) video.pause(); else play();
+      updateLabel();
     });
-    showcase.addEventListener("pointerenter", function (event) {
-      if (event.pointerType === "touch") return;
-      hovered = true;
-      stop();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) video.pause(); else play();
     });
-    showcase.addEventListener("pointerleave", function () { hovered = false; schedule(); });
-    showcase.addEventListener("focusin", function () { focused = true; stop(); });
-    showcase.addEventListener("focusout", function (event) {
-      focused = showcase.contains(event.relatedTarget);
-      schedule();
-    });
-    document.addEventListener("visibilitychange", schedule);
-    reducedMotionQuery.addEventListener("change", function () {
-      userPaused = prefersReducedMotion();
-      syncPauseButton();
-      schedule();
+    reducedMotionQuery.addEventListener("change", function (event) {
+      if (event.matches) { userPaused = true; video.pause(); updateLabel(); }
     });
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
+      const observer = new IntersectionObserver(function (entries) {
         inView = entries[0].isIntersecting;
-        schedule();
-      }, { threshold: .2 }).observe(showcase);
-    } else { inView = true; }
-    syncPauseButton();
-    show(0);
+        if (inView) play(); else video.pause();
+      }, { threshold: 0 });
+      observer.observe(video);
+    }
+    updateLabel();
+    // Render text and the poster before requesting one viewport-appropriate video.
+    window.requestAnimationFrame(play);
   }
 
-  /* Static CSS dots do most of the work. Only the small active area is
-   * painted, with fewer frames on touch screens and no loop in reduced motion. */
-  function initDotField() {
-    const canvas = document.getElementById("dotGrid");
-    const ctx = canvas && canvas.getContext("2d", { alpha: true });
-    if (!ctx) return;
-    const coarse = window.matchMedia("(pointer: coarse)");
-    let width = 0, height = 0, frame = 0, last = 0;
-    let x = 0, y = 0, targetX = 0, targetY = 0;
-    let active = false, touchUntil = 0;
-    const ripples = [];
-
-    function resize() {
-      width = innerWidth;
-      height = innerHeight;
-      const dpr = Math.min(devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      x = targetX = width * .7;
-      y = targetY = height * .4;
-    }
-
-    function draw(time) {
-      frame = 0;
-      const touch = coarse.matches;
-      if (time - last < (touch ? 60 : 30)) { frame = requestAnimationFrame(draw); return; }
-      last = time;
-      if (!active || (touch && time > touchUntil)) {
-        targetX = width * (.62 + Math.sin(time * .0002) * .22);
-        targetY = height * (.4 + Math.cos(time * .00017) * .2);
-      }
-      x += (targetX - x) * .1;
-      y += (targetY - y) * .1;
-      ctx.clearRect(0, 0, width, height);
-      const radius = touch ? 120 : 190;
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      glow.addColorStop(0, "rgba(184,216,255,.13)");
-      glow.addColorStop(1, "rgba(184,216,255,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-      for (let py = Math.floor((y - radius) / 36) * 36 + 18; py < y + radius; py += 36) {
-        for (let px = Math.floor((x - radius) / 36) * 36 + 18; px < x + radius; px += 36) {
-          const influence = Math.max(0, 1 - Math.hypot(px - x, py - y) / radius);
-          if (!influence) continue;
-          const strength = influence * influence;
-          ctx.beginPath();
-          ctx.arc(px, py, 1 + strength * 2, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(224,239,255," + strength * .8 + ")";
-          ctx.fill();
-        }
-      }
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const ripple = ripples[i];
-        const age = (time - ripple.time) / 1100;
-        if (age > 1) { ripples.splice(i, 1); continue; }
-        ctx.beginPath();
-        ctx.arc(ripple.x, ripple.y, 12 + age * 150, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(223,236,255," + (1 - age) * .2 + ")";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-      frame = requestAnimationFrame(draw);
-    }
-    function restart() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      ctx.clearRect(0, 0, width, height);
-      if (!document.hidden && !prefersReducedMotion()) frame = requestAnimationFrame(draw);
-    }
-    window.addEventListener("pointermove", function (event) {
-      if (coarse.matches) return;
-      targetX = event.clientX; targetY = event.clientY; active = true;
-    }, { passive: true });
-    window.addEventListener("pointerdown", function (event) {
-      if (prefersReducedMotion() || document.body.classList.contains("is-modal-open")) return;
-      targetX = event.clientX; targetY = event.clientY; active = true;
-      touchUntil = performance.now() + 1600;
-      if (ripples.length >= 3) ripples.shift();
-      ripples.push({ x: targetX, y: targetY, time: performance.now() });
-    }, { passive: true });
-    document.addEventListener("pointerleave", function () { active = false; });
-    window.addEventListener("blur", function () { active = false; });
-    window.addEventListener("resize", function () {
-      // Mobile browser bars resize height during scroll; don't continually clear the canvas.
-      if (Math.abs(innerWidth - width) > 3 || Math.abs(innerHeight - height) > 120) { resize(); restart(); }
-    });
-    document.addEventListener("visibilitychange", restart);
-    reducedMotionQuery.addEventListener("change", restart);
-    resize();
-    restart();
-  }
-
-  /* ---------------------------------------------------------------
-   * Portfolio cards: hover-scroll distance + filters
-   * ------------------------------------------------------------- */
-
-  function updateScrollDistances() {
-    $$(".work-window").forEach(function (frame) {
-      const img = $("img", frame);
-      if (!img) return;
-      const apply = function () {
-        const visible = frame.clientHeight - 22;
-        const rendered = img.getBoundingClientRect().height;
-        const distance = Math.max(0, rendered - visible);
-        frame.parentElement.style.setProperty("--scroll-distance", "-" + Math.round(distance) + "px");
-        img.style.transitionDuration = Math.min(9, Math.max(1.5, distance / 450)) + "s";
-      };
-      if (img.complete) apply(); else img.addEventListener("load", apply, { once: true });
+  function initFeaturedProjects() {
+    const panel = $("[data-featured-project]");
+    const tabs = $$("[data-project-tab]");
+    if (!panel || !tabs.length) return;
+    const projects = {
+      "fridge-repair": { name: "The Fridge Repair", category: "Business website", title: "A BETTER FIRST IMPRESSION.", description: "A repair-service website with online booking, tap-to-call, and clear local service pages.", domain: "thefridgerepair.com", url: "https://www.thefridgerepair.com/" },
+      "grill-on-wheel": { name: "Grill on Wheel", category: "Restaurant website", title: "GOOD FOOD. GREAT FIRST IMPRESSIONS.", description: "A restaurant website that brings the menu, customer reviews, and ordering together.", domain: "lakviat.github.io/greelonwheel", url: "https://lakviat.github.io/greelonwheel/" },
+      "imperial-towers": { name: "Imperial Towers", category: "Real estate website concept", title: "A PLACE TO CALL HOME.", description: "A coastal real estate concept with resident resources and simple ways to get in touch.", domain: "lakviat.github.io/imperial_towers", url: "https://lakviat.github.io/imperial_towers/" },
+      "chicago-cleaning": { name: "Chi Cleaning Co.", category: "Business website", title: "A FRESH START, ONLINE.", description: "A cleaning-service website with quote requests, service areas, and one-tap contact.", domain: "lakviat.github.io/chicago_cleaning_services-", url: "https://lakviat.github.io/chicago_cleaning_services-/" },
+      "image-converter": { name: "Fast Image Converter", category: "Web application", title: "SMALL TOOL. EVERYDAY IMPACT.", description: "A fast photo converter with multiple formats, no sign-up, and private in-browser processing.", domain: "convertjpgs.com", url: "https://convertjpgs.com/" },
+      "json-diff": { name: "JSON Diff", category: "Web application", title: "MAKE THE DIFFERENCE CLEAR.", description: "A focused web application for comparing files side by side and finding what changed.", domain: "jsondiff.info", url: "https://www.jsondiff.info/" }
+    };
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        const id = tab.dataset.projectTab;
+        const project = projects[id];
+        if (!project) return;
+        tabs.forEach(function (item) { item.setAttribute("aria-pressed", String(item === tab)); });
+        $("[data-project-category]", panel).textContent = project.category;
+        $("[data-project-title]", panel).textContent = project.title;
+        $("[data-project-description]", panel).textContent = project.description;
+        $("[data-project-name]", panel).textContent = project.name;
+        const image = $("[data-project-image]", panel);
+        image.src = "assets/portfolio/" + id + ".jpg";
+        image.alt = project.name + " website";
+        $$("[data-featured-preview]", panel).forEach(function (button) {
+          button.dataset.previewTitle = project.name;
+          button.dataset.previewDomain = project.domain;
+          button.dataset.previewUrl = project.url;
+          button.dataset.previewImage = "assets/portfolio/" + id + "-full.jpg";
+          if (button.classList.contains("featured-image")) button.setAttribute("aria-label", "Preview " + project.name);
+        });
+      });
     });
   }
 
@@ -746,7 +669,6 @@
             ? "Showing all " + shown + " projects."
             : "Showing " + shown + " project" + (shown === 1 ? "" : "s") + " in " + chip.firstChild.textContent.trim() + ".";
         }
-        updateScrollDistances();
       });
     });
   }
@@ -756,7 +678,14 @@
    * ------------------------------------------------------------- */
 
   function initReveal() {
-    const elements = $$("[data-reveal]");
+    const driftElements = $("[data-drift]");
+    if ("IntersectionObserver" in window && !prefersReducedMotion()) {
+      const driftObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { entry.target.classList.toggle("is-inview", entry.isIntersecting); });
+      }, { threshold: 0.15 });
+      driftElements.forEach(function (element) { driftObserver.observe(element); });
+    }
+    const elements = $("[data-reveal]");
     if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
       elements.forEach(function (el) { el.classList.add("is-visible"); });
       return;
@@ -823,16 +752,10 @@
   if (consultationForm) consultationForm.addEventListener("submit", handleConsultationSubmit);
   window.addEventListener("keydown", handleKeyDown);
 
-  initShowcase();
-  initDotField();
+  initNavigation();
+  initHeroVideo();
+  initFeaturedProjects();
   initFilters();
   initReveal();
   initScrollChrome();
-  updateScrollDistances();
-
-  let resizeTimer = 0;
-  window.addEventListener("resize", function () {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(updateScrollDistances, 150);
-  });
 })();

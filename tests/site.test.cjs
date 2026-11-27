@@ -28,16 +28,16 @@ for (const file of pages) {
     const canonical = origin + (file === 'index.html' ? '/' : '/portfolio/');
     const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
     const description = meta(html, 'description');
-    assert.ok(title.includes('SUMO AI Solutions'));
-    assert.ok(description.includes('SUMO AI Solutions'));
+    assert.ok(title.includes('AQBI Consulting'));
+    assert.ok(description.includes('AQBI Consulting'));
     assert.equal((html.match(/<link rel="canonical"/g) || []).length, 1);
     assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'));
     assert.equal(meta(html, 'og:url'), canonical);
-    assert.equal(meta(html, 'og:site_name'), 'SUMO AI Solutions');
+    assert.equal(meta(html, 'og:site_name'), 'AQBI Consulting');
     for (const prefix of ['og', 'twitter']) {
       assert.equal(meta(html, prefix + ':title'), title);
       assert.equal(meta(html, prefix + ':description'), description);
-      assert.ok(meta(html, prefix + ':image:alt').includes('SUMO AI Solutions'));
+      assert.ok(meta(html, prefix + ':image:alt').includes('AQBI Consulting'));
     }
     assert.equal(meta(html, 'twitter:card'), 'summary_large_image');
     assert.equal(meta(html, 'twitter:image'), meta(html, 'og:image'));
@@ -66,7 +66,7 @@ for (const file of pages) {
     for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       assert.equal(JSON.parse(match[1])['@context'], 'https://schema.org');
     }
-    for (const match of html.matchAll(/\b(?:src|href|data-preview-image)="([^"]+)"/g)) {
+    for (const match of html.matchAll(/\b(?:src|href|poster|data-desktop|data-mobile|data-preview-image)="([^"]+)"/g)) {
       const url = match[1];
       if (/^(https?:|mailto:|tel:|data:)/.test(url)) continue;
       const [resource, hash] = url.split('#');
@@ -86,7 +86,7 @@ test('homepage connects the brand, website, page, and visible service offerings'
   const page = nodes.find(node => node['@id'] === origin + '/#page');
   const services = nodes.find(node => node['@id'] === origin + '/#service');
   assert.equal(organization['@type'], 'Organization');
-  assert.equal(organization.name, 'SUMO AI Solutions');
+  assert.equal(organization.name, 'AQBI Consulting');
   assert.equal(organization.url, origin + '/');
   assert.equal(organization.location.name, 'Miami, Florida');
   assert.ok(!organization.sameAs?.includes(organization.url));
@@ -110,8 +110,9 @@ test('homepage connects the brand, website, page, and visible service offerings'
     assert.equal(service.provider['@id'], organization['@id']);
     assert.equal(service.description, cards[index][2].match(/class="service-description">([^<]+)<\/span>/)[1]);
   }
-  const hero = read('index.html').match(/<div class="hero-copy"[\s\S]*?<\/div>/)[0];
-  assert.match(hero, /SUMO AI Solutions builds websites, mobile apps, and practical AI tools for small businesses/);
+  const hero = read('index.html').match(/<div class="hero-copy container"[\s\S]*?<\/div>/)[0];
+  assert.match(hero, /BUSINESS,/);
+  assert.match(hero, /Websites, apps, AI, and smarter systems/);
 });
 
 test('portfolio structured data matches the visible projects and breadcrumbs', () => {
@@ -145,15 +146,15 @@ test('public content remains open to conventional and AI search crawlers', () =>
 test('short service-first homepage without duplicate portfolio cards', () => {
   const html = read('index.html');
   const body = html.split('<body>')[1];
-  assert.equal((body.match(/class="service-card"/g) || []).length, 6);
+  assert.equal((body.match(/class="service-card"/g) || []).length, 8);
   for (const match of body.matchAll(/<button class="service-card"[^>]+>/g)) assert.ok(match[0].includes('data-open-consultation'));
   assert.doesNotMatch(body, /enterprise|corporat/i);
   assert.ok(body.indexOf('id="services"') < body.indexOf('id="work"'));
   assert.doesNotMatch(body, /data-picker|class="work-card"|showcase-badge/);
-  assert.equal((body.match(/data-showcase-desktop/g) || []).length, 6);
-  assert.equal((body.match(/data-showcase-mobile/g) || []).length, 6);
-  assert.equal((body.match(/data-showcase-tab /g) || []).length, 6);
-  assert.match(body, /data-showcase-pause/);
+  assert.equal((body.match(/data-project-tab=/g) || []).length, 6);
+  assert.equal((body.match(/class="pillar-card"/g) || []).length, 3);
+  assert.match(body, /<video[^>]+data-hero-video[^>]+muted[^>]+playsinline/);
+  assert.match(body, /data-motion-toggle/);
   assert.doesNotMatch(body, /<iframe/);
 });
 
@@ -161,13 +162,16 @@ test('published pages have unified branding and accessible navigation', () => {
   for (const file of pages) {
     const html = read(file);
     const header = html.match(/<header[\s\S]*?<\/header>/)[0];
-    assert.match(header, /SUMO AI Solutions/);
+    assert.match(header, /AQBI Consulting/);
     assert.match(header, /Services/);
-    assert.match(header, /Portfolio/);
+    assert.match(header, /Our work/);
+    assert.match(header, /aria-controls="primaryNav"/);
+    assert.match(header, /aria-expanded="false"/);
     assert.match(header, /Contact/);
     assert.doesNotMatch(html, /kyrgyz/i);
+    assert.doesNotMatch(html.split('<body>')[1], /SUMO AI|Made by SUMO/i);
   }
-  assert.doesNotMatch(read('style.css'), /\.site-nav\s*\{\s*display:\s*none/);
+  assert.match(read('style.css'), /\.site-nav\.is-open\{display:block/);
   assert.doesNotMatch(read('style.css'), /#ffc3a7|#ffd2bb/i);
 });
 
@@ -219,4 +223,28 @@ test('sitemap includes only deployed pages and site verification remains intact'
   }
   assert.equal(read('googlebb0f81e2e8e23f9a.html').trim(), 'google-site-verification: googlebb0f81e2e8e23f9a.html');
   assert.ok(read('script.js').includes('AW-17948229197/VZTvCKPwzogcEM38sO5C'));
+});
+
+test('native hero motion is lightweight, responsive, and has an accessible fallback', () => {
+  const html = read('index.html');
+  const js = read('script.js');
+  assert.match(html, /data-desktop="assets\/media\/aqbi-motion-desktop\.mp4"/);
+  assert.match(html, /data-mobile="assets\/media\/aqbi-motion-mobile\.mp4"/);
+  assert.match(html, /poster="assets\/media\/motion-poster\.webp"/);
+  assert.match(js, /connection\.saveData/);
+  assert.match(js, /document\.hidden/);
+  assert.match(js, /reducedMotionQuery\.addEventListener/);
+  assert.match(js, /control\.setAttribute\("aria-label"/);
+  assert.ok(fs.statSync(path.join(root, 'assets/media/aqbi-motion-desktop.mp4')).size < 1100000);
+  assert.ok(fs.statSync(path.join(root, 'assets/media/aqbi-motion-mobile.mp4')).size < 350000);
+  assert.doesNotMatch(js, /initDotField|initShowcase|updateScrollDistances/);
+});
+
+test('rebrand does not migrate the domain or change inquiry routing', () => {
+  const gs = read('backend/consultation-handler.gs');
+  assert.equal(graph('index.html')[0].alternateName, 'SUMO AI Solutions');
+  assert.match(gs, /RECIPIENT_EMAIL: "lakviat@gmail.com"/);
+  assert.match(gs, /DRIVE_FOLDER_ID: "1JtNb25PG7VDk4Nva9An9oCz655TJNQwT"/);
+  assert.match(gs, /AQBI Consulting/);
+  assert.equal(read('CNAME').trim(), 'sumoaisolutions.com');
 });

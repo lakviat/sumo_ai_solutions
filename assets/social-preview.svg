@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#3b628c"/><stop offset="1" stop-color="#1b304f"/></linearGradient><pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#bee7ed" opacity=".24"/></pattern></defs>
-  <path fill="url(#bg)" d="M0 0h1200v630H0z"/><path fill="url(#dots)" d="M0 0h1200v630H0z"/>
-  <text x="65" y="85" font-family="sans-serif" font-size="30" font-weight="700" fill="#f9faf5">SUMO AI Solutions</text><circle cx="349" cy="80" r="3" fill="#ed514b"/>
-  <text x="65" y="185" font-family="sans-serif" font-size="15" letter-spacing="3" fill="#c2dfe9">SMALL BUSINESS. BIG POSSIBILITIES.</text>
-  <g font-family="sans-serif" font-weight="700" font-size="80" letter-spacing="-4"><text x="60" y="288" fill="#f9faf5">Websites. Apps.</text><text x="650" y="288" fill="#ff9390">AI.</text><text x="60" y="385" fill="#f9faf5">Made for you.</text></g>
-  <text x="65" y="455" font-family="sans-serif" font-size="23" fill="#c6dce6">A better way to show up online. A simpler way to work.</text>
-  <rect x="65" y="512" width="260" height="54" rx="10" fill="#c83533"/>
-  <text x="90" y="546" font-family="sans-serif" font-size="17" font-weight="700" fill="#ffffff">Let's build your next idea.</text>
-  <text x="1135" y="550" text-anchor="end" font-family="sans-serif" font-size="18" fill="#c6dce6">sumoaisolutions.com</text>
-  <g stroke="#a9e3ee" stroke-width="2" fill="none" opacity=".55"><circle cx="1050" cy="173" r="60"/><path d="M1050 93v160M970 173h160"/></g>
+  <defs>
+    <linearGradient id="ribbon" x1="8" y1="20" x2="257" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#ff6530"/><stop offset=".35" stop-color="#f19a66"/><stop offset=".65" stop-color="#a180c7"/><stop offset="1" stop-color="#2d86db"/></linearGradient>
+    <linearGradient id="orbit" x1="0" x2="1"><stop stop-color="#ff6530"/><stop offset=".35" stop-color="#f19a66"/><stop offset=".65" stop-color="#a180c7"/><stop offset="1" stop-color="#2d86db"/></linearGradient>
+    <linearGradient id="wash" x2="1" y2="1"><stop stop-color="#e6eef6"/><stop offset=".5" stop-color="#f8f7f4"/><stop offset="1" stop-color="#f6ded1"/></linearGradient>
+  </defs>
+  <path fill="#f6f5f2" d="M0 0h1200v630H0z"/>
+  <path fill="url(#wash)" d="M720 0h480v630H720z"/>
+  <g transform="translate(63 51) scale(.8)" fill="none" stroke="url(#ribbon)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m10 64 24-52 24 52M22 42h24"/><path d="M137 38a26 26 0 1 1-52 0 26 26 0 0 1 52 0ZM122 51l20 17"/><path d="M167 12h20c27 0 27 26 0 26h-20m0 0h22c28 0 28 26 0 26h-22V12"/><path d="M247 12v52"/>
+  </g>
+  <text x="72" y="137" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="8" fill="#111320">CONSULTING</text>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="#111320">
+    <text x="63" y="292">BUSINESS,</text><text x="63" y="376">IN MOTION.</text>
+  </g>
+  <text x="67" y="443" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#53545f">Websites. Apps. AI. A smarter way to work.</text>
+  <path d="M66 493h1068" stroke="#d5d4d8"/>
+  <text x="67" y="541" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#111320">AUTOMATION  ·  QUALITY  ·  BUSINESS INTELLIGENCE</text>
+  <g transform="translate(962 295) rotate(-20)" fill="none" stroke="url(#orbit)" stroke-width="18">
+    <ellipse rx="145" ry="66"/><ellipse rx="145" ry="66" transform="rotate(48)"/>
+  </g>
+  <text x="1135" y="583" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#53545f">AQBI Consulting</text>
 </svg>

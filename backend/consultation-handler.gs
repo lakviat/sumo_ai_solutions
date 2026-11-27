@@ -1,5 +1,5 @@
 /**
- * Sumo AI Solutions - Consultation Handler
+ * AQBI Consulting - Consultation Handler
  * Recipient: lakviat@gmail.com
  * Source: sumoaisolutions.com
  *
@@ -46,7 +46,7 @@ function doPost(e) {
 
     return jsonResponse_(200, {
       success: true,
-      message: "Inquiry received by Sumo AI Solutions."
+      message: "Inquiry received by AQBI Consulting."
     });
   } catch (error) {
     console.error(error);
@@ -165,7 +165,7 @@ function buildSubmissionRecord_(payload, attachmentInfos) {
 }
 
 function sendSubmissionEmail_(submission) {
-  const subject = "New Inquiry: " + submission.fullName + " | Sumo AI Solutions";
+  const subject = "New Inquiry: " + submission.fullName + " | AQBI Consulting";
 
   const fileListHtml = submission.attachments.length
     ? "<ul>" +
@@ -178,7 +178,7 @@ function sendSubmissionEmail_(submission) {
     : "<p>No attachments uploaded.</p>";
 
   const htmlBody =
-    "<h2>Sumo AI Solutions - New Web Inquiry</h2>" +
+    "<h2>AQBI Consulting - New Web Inquiry</h2>" +
     "<p><strong>First name:</strong> " + escapeHtml_(submission.firstName) + "</p>" +
     "<p><strong>Last name:</strong> " + escapeHtml_(submission.lastName) + "</p>" +
     "<p><strong>Full name:</strong> " + escapeHtml_(submission.fullName) + "</p>" +
@@ -200,7 +200,7 @@ function sendSubmissionEmail_(submission) {
     to: CONFIG.RECIPIENT_EMAIL,
     subject: subject,
     htmlBody: htmlBody,
-    name: "Sumo AI Web Notifications"
+    name: "AQBI Web Notifications"
   });
 }
 

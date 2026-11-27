@@ -1,49 +1,49 @@
-# SUMO AI Solutions
+# AQBI Consulting
 
-![SUMO AI Solutions: websites, apps, and AI for small businesses](assets/social-preview.png)
+![AQBI Consulting: Automation, Quality, Business Intelligence](assets/social-preview.png)
 
-**Websites. Apps. AI. Made for you.**
+**Business, in motion.**
 
-We help small businesses get online, bring app ideas to life, and spend less time on repetitive work. Based in **Miami, Florida**, we work with clients everywhere.
+AQBI Consulting helps businesses bring ideas to life and make everyday work simpler. We build websites and apps, put AI to practical use, improve software quality, and turn business data into useful insights.
 
-[Visit our website](https://sumoaisolutions.com/) | [See our work](https://sumoaisolutions.com/portfolio/)
+**AQBI stands for Automation, Quality, and Business Intelligence.** Based in **Miami, Florida**, we work with clients worldwide, from independent business owners to growing teams.
+
+[Visit our website](https://sumoaisolutions.com/) | [Explore our portfolio](https://sumoaisolutions.com/portfolio/)
+
+> We are rebranding from SUMO AI Solutions. The current domain remains in use until the new AQBI domain is ready.
 
 ## What We Do
 
 | Service | How we help |
 | --- | --- |
-| **Websites & web apps** | Business websites, landing pages, redesigns, online stores, booking and quote tools, and custom web apps. |
-| **Mobile apps** | iPhone and Android apps for customers, teams, and new business ideas. |
-| **AI for your business** | AI assistants that answer customer questions and practical AI tools for everyday work. |
-| **Business automation** | Connected tools, automatic follow-ups, and less manual work. |
-| **IT consulting & support** | Honest advice, troubleshooting, and hands-on implementation. |
-| **Tech hiring help** | Defining roles and finding developers and IT specialists. |
+| **Website design & web applications** | Business websites, landing pages, online stores, booking and quote tools, redesigns, and custom web apps. |
+| **Mobile app development** | iPhone and Android apps for customers, internal teams, and new product ideas. |
+| **Software quality & testing** | Practical quality assurance and testing to find problems early and improve reliability. |
+| **AI business integration** | AI assistants, customer support tools, and useful AI features that fit real workflows. |
+| **Business automation** | Connect business tools, automate follow-ups, reduce repetitive tasks, and improve efficiency. |
+| **Business intelligence** | Clear dashboards, reporting, and insights to help teams make informed decisions. |
+| **IT consulting & support** | Straightforward advice, implementation support, troubleshooting, and hands-on technical help. |
+| **IT recruiting & talent** | Help defining technical roles and finding developers and IT specialists. |
 
 ## How We Work
 
-1. **Tell us your idea.** A quick message about your business. No technical brief needed.
-2. **Get a clear plan.** Scope, price, and timing agreed before any work starts.
-3. **We build and launch.** You review along the way; we launch when you're happy.
+1. **Talk it through.** Tell us about your idea or what is getting in the way. No technical brief needed.
+2. **Make a plan.** Agree on scope, price, and timing before work starts.
+3. **Bring it to life.** Review progress along the way; we build, test, and help you launch.
 
 ## The Website
 
-The site is built for people arriving from social ads, most of them on phones. It's designed to answer "what do you do, can I trust you, and how do I start?" within a few scrolls.
+A light, image-led presentation with a centered AQBI wordmark, a full-width moving train hero, frosted panels for the three AQBI pillars, and restrained orange-to-blue accents. The reference informs the visual structure, while the logo, copy, illustrations, and licensed media belong to this implementation.
 
-**Homepage sections**
+- **Responsive navigation:** centered branding on desktop; a compact, keyboard-accessible menu on phones.
+- **Native hero motion:** silent, looping video with a visible pause control, a smaller mobile file, and a static poster fallback.
+- **Image zoom:** slow hover zooms on desktop and gentle image drift on touch devices.
+- **Services:** eight clickable offerings that open the same consultation form with the topic selected.
+- **Selected work:** six manual project selectors, with only the selected preview displayed.
+- **Portfolio:** filters, local screenshot previews in a dialog, live-site links, and consultation buttons.
+- **Accessibility:** reduced-motion and data-saver support, keyboard focus management, and no background interactions while a dialog is open.
 
-| Section | Purpose |
-| --- | --- |
-| Header | The full SUMO AI Solutions wordmark, with Services, Portfolio, How it works, and Contact visible on desktop and mobile. |
-| Hero + project showcase | Six real projects in a browser-and-phone presentation. Each opens a full-page image preview. Manual selection and a pause/resume control are available. |
-| Services | Six clickable cards. Each opens the inquiry form with the topic pre-selected. |
-| Portfolio | One compact link to the full gallery, without repeating hero project images. |
-| How it works | Three-step process. |
-| FAQ | Three short answers about cost, website improvements, and getting started. |
-| Call to action | Final prompt to get in touch. |
-
-The header remains available on phones. The lightweight dot field reacts to pointer movement and taps, with ambient movement on touch screens. Reduced-motion mode stops the canvas loop and automatic project rotation. Rotation also stops off screen or in a hidden tab.
-
-**Portfolio** (`/portfolio/`) has filter chips (Home services, Restaurants, Real estate, Web apps), hover-to-scroll previews, full-page previews in a dialog, "Visit live site" links, and a "Build something similar" button on every project.
+The video pauses outside the viewport and in hidden tabs. Reduced-motion and data-saver visitors see the poster by default and can explicitly choose to play. Mobile autoplay also depends on browser and battery-saving settings. No decorative 3D runtime, iframe previews, external fonts, or animation framework is required.
 
 ### Portfolio projects
 
@@ -56,7 +56,7 @@ The header remains available on phones. The lightweight dot field reacts to poin
 | Fast Image Converter | Web app | https://convertjpgs.com/ |
 | JSON Diff | Web app | https://www.jsondiff.info/ |
 
-Screenshots in `assets/portfolio/` were rendered from each project's own repository: `<id>.jpg` (desktop, 1200×750), `<id>-mobile.jpg` (390×844), and `<id>-full.jpg` (full page, used for hover-scroll and the preview dialog). Some third-party photos (such as stock images loaded from external hosts) don't appear in the renders, so a few full-page screenshots are cropped above those sections. Re-capture screenshots when a project's design changes. Check every live link before launching new ad campaigns.
+Screenshots in `assets/portfolio/` were rendered from each project's own repository: `<id>.jpg` (desktop, 1200×750), `<id>-mobile.jpg` (390×844), and `<id>-full.jpg` (full page, loaded only when opening the preview dialog). Some third-party photos (such as stock images loaded from external hosts) don't appear in the renders, so a few full-page screenshots are cropped above those sections. Re-capture screenshots when a project's design changes. Check every live link before launching new ad campaigns.
 
 ## Website Setup
 
@@ -67,10 +67,12 @@ A build-free static website hosted on GitHub Pages. No application server or pac
 | `index.html` | Homepage, inquiry form, project preview dialog |
 | `portfolio/index.html` | Project gallery with filters and previews |
 | `style.css` | Shared design, responsive layouts, dialogs, reduced-motion rules |
-| `script.js` | Project showcase, reactive dot field, filters, dialogs, scroll reveals, form submission, conversion event |
+| `script.js` | Mobile navigation, native video controls, selected projects, filters, dialogs, scroll reveals, form submission, conversion event |
+| `assets/brand/` | Original AQBI wordmarks and favicon |
+| `assets/media/` | Optimized train video, posters, photography, illustrations, and license credits |
 | `assets/icons.svg` | Shared icon sprite |
 | `assets/portfolio/` | Project screenshots (desktop, mobile, full page) |
-| `assets/fonts/` | Self-hosted Manrope font and its SIL Open Font License |
+| `assets/fonts/` | Self-hosted Manrope and Syncopate fonts with their respective licenses |
 | `assets/social-preview.png` | Social sharing image; editable SVG source sits alongside it |
 | `backend/consultation-handler.gs` | Google Apps Script backend for the inquiry form |
 | `sitemap.xml`, `robots.txt` | Search-engine discovery |
@@ -83,7 +85,9 @@ A build-free static website hosted on GitHub Pages. No application server or pac
 
 ### Brand
 
-Cool blue backgrounds, translucent glass-style surfaces, white typography, and a restrained red signature inspired by the existing mark. Primary buttons use red `#c83533`; light red `#ff9390` is used for readable accent text. The favicon is unchanged. Type is self-hosted Manrope. Backdrop blur is limited to the header and open-dialog overlay; service cards use inexpensive translucent gradients.
+Off-white surfaces, dark ink typography, restrained glass panels, and an orange-to-blue ribbon identity inspired by the supplied AQBI sketches. Manrope handles body copy; Syncopate supplies wide editorial headings. All font files are self-hosted.
+
+Media sources and usage notes are in [assets/media/CREDITS.md](assets/media/CREDITS.md). The train and photography are licensed stock, not DXC assets. The AQBI logo and workflow illustrations are original SVGs. Historical SUMO sketches remain in the repository but are not used by the public pages.
 
 ### Local Preview
 
@@ -103,7 +107,7 @@ node --check scripts/submit-indexnow.cjs
 node --test tests/*.test.cjs
 ```
 
-Also review desktop and mobile layouts, keyboard navigation (project selectors support arrow keys), reduced-motion mode, every consultation trigger, and every portfolio preview. Test the form with a mocked endpoint to avoid sending test emails or recording artificial ad conversions.
+Also review desktop and mobile layouts, keyboard navigation, reduced-motion mode, every consultation trigger, and every portfolio preview. Test the form with a mocked endpoint to avoid sending test emails or recording artificial ad conversions.
 
 ### Inquiry Form
 
@@ -116,11 +120,17 @@ Every consultation button, service card, and "Build something similar" button op
 - Google Apps Script endpoint, attachment limits, and submission flow.
 - Canonical URLs, structured data, sitemap, and Google verification file.
 
+The backend source now uses AQBI branding in notification emails. To update email branding in the **deployed** Google Apps Script, copy the updated `backend/consultation-handler.gs` into the existing project and publish a new version of its existing deployment. The endpoint, recipient, Drive folder, attachment limits, and payload are unchanged; the current deployment remains usable.
+
 The site does not include a Meta Pixel. If you're running Instagram ads, adding the Meta Pixel (and a `Lead` event alongside the Google conversion) will let Meta optimize for form submissions. That needs the Pixel ID from Meta Events Manager.
 
 ### Deployment
 
 Publish the repository root from `main` using the existing GitHub Pages configuration. Both HTML files use the same versioned CSS and JavaScript URLs (`?v=…`); update them together when changing shared assets.
+
+### Domain Migration
+
+Do not change `CNAME` until the new domain and its DNS are ready. At migration, update canonical and sharing URLs, JSON-LD identifiers, the sitemap, robots sitemap URL, backend source reporting, IndexNow verification, and search-engine properties together. Arrange permanent redirects from the old domain with a host that supports them. Keep the previous brand as an alternate organization name during the transition.
 
 ### Search and AI Discoverability
 
@@ -137,7 +147,7 @@ Titles, visible descriptions, and linked `Organization`, `WebSite`, `WebPage`, `
 | Business profiles and references | Link the canonical domain from genuine business/social profiles and relevant client credits where agreed. Keep the company name and location consistent. Only create a Google Business Profile or Bing Places listing if the business meets that platform's eligibility rules; do not invent a public office address. |
 | AI search | Keep search crawlers allowed and useful business information visible. [Google AI Overviews and AI Mode use ordinary SEO requirements](https://developers.google.com/search/docs/appearance/ai-features), not a special AI text file or special schema. [OAI-SearchBot controls OpenAI search crawling](https://developers.openai.com/api/docs/bots); GPTBot training permissions are a separate setting. |
 
-Use Search Console's Performance report to monitor impressions and clicks for the brand query `sumo ai solutions`. A public search result or `site:` query is not a complete indexing report. Recrawling can take days or longer, and neither rankings nor inclusion in any search engine or AI answer can be guaranteed.
+Use Search Console's Performance report to monitor impressions and clicks for the brand queries `aqbi consulting` and `sumo ai solutions`. A public search result or `site:` query is not a complete indexing report. Recrawling can take days or longer, and neither rankings nor inclusion in any search engine or AI answer can be guaranteed.
 
 **IndexNow notifications**
 
