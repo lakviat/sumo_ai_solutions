@@ -605,42 +605,6 @@
     window.requestAnimationFrame(play);
   }
 
-  function initFeaturedProjects() {
-    const panel = $("[data-featured-project]");
-    const tabs = $$("[data-project-tab]");
-    if (!panel || !tabs.length) return;
-    const projects = {
-      "fridge-repair": { name: "The Fridge Repair", category: "Business website", title: "A BETTER FIRST IMPRESSION.", description: "A repair-service website with online booking, tap-to-call, and clear local service pages.", domain: "thefridgerepair.com", url: "https://www.thefridgerepair.com/" },
-      "grill-on-wheel": { name: "Grill on Wheel", category: "Restaurant website", title: "GOOD FOOD. GREAT FIRST IMPRESSIONS.", description: "A restaurant website that brings the menu, customer reviews, and ordering together.", domain: "lakviat.github.io/greelonwheel", url: "https://lakviat.github.io/greelonwheel/" },
-      "imperial-towers": { name: "Imperial Towers", category: "Real estate website concept", title: "A PLACE TO CALL HOME.", description: "A coastal real estate concept with resident resources and simple ways to get in touch.", domain: "lakviat.github.io/imperial_towers", url: "https://lakviat.github.io/imperial_towers/" },
-      "chicago-cleaning": { name: "Chi Cleaning Co.", category: "Business website", title: "A FRESH START, ONLINE.", description: "A cleaning-service website with quote requests, service areas, and one-tap contact.", domain: "lakviat.github.io/chicago_cleaning_services-", url: "https://lakviat.github.io/chicago_cleaning_services-/" },
-      "image-converter": { name: "Fast Image Converter", category: "Web application", title: "SMALL TOOL. EVERYDAY IMPACT.", description: "A fast photo converter with multiple formats, no sign-up, and private in-browser processing.", domain: "convertjpgs.com", url: "https://convertjpgs.com/" },
-      "json-diff": { name: "JSON Diff", category: "Web application", title: "MAKE THE DIFFERENCE CLEAR.", description: "A focused web application for comparing files side by side and finding what changed.", domain: "jsondiff.info", url: "https://www.jsondiff.info/" }
-    };
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const id = tab.dataset.projectTab;
-        const project = projects[id];
-        if (!project) return;
-        tabs.forEach(function (item) { item.setAttribute("aria-pressed", String(item === tab)); });
-        $("[data-project-category]", panel).textContent = project.category;
-        $("[data-project-title]", panel).textContent = project.title;
-        $("[data-project-description]", panel).textContent = project.description;
-        $("[data-project-name]", panel).textContent = project.name;
-        const image = $("[data-project-image]", panel);
-        image.src = "assets/portfolio/" + id + ".jpg";
-        image.alt = project.name + " website";
-        $$("[data-featured-preview]", panel).forEach(function (button) {
-          button.dataset.previewTitle = project.name;
-          button.dataset.previewDomain = project.domain;
-          button.dataset.previewUrl = project.url;
-          button.dataset.previewImage = "assets/portfolio/" + id + "-full.jpg";
-          if (button.classList.contains("featured-image")) button.setAttribute("aria-label", "Preview " + project.name);
-        });
-      });
-    });
-  }
-
   function initFilters() {
     const chips = $$("[data-filter]");
     if (!chips.length) return;
@@ -754,7 +718,6 @@
 
   initNavigation();
   initHeroVideo();
-  initFeaturedProjects();
   initFilters();
   initReveal();
   initScrollChrome();

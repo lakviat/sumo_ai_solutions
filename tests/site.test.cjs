@@ -149,9 +149,11 @@ test('short service-first homepage without duplicate portfolio cards', () => {
   assert.equal((body.match(/class="service-card"/g) || []).length, 8);
   for (const match of body.matchAll(/<button class="service-card"[^>]+>/g)) assert.ok(match[0].includes('data-open-consultation'));
   assert.doesNotMatch(body, /enterprise|corporat/i);
-  assert.ok(body.indexOf('id="services"') < body.indexOf('id="work"'));
+  assert.ok(body.indexOf('id="services"') < body.indexOf('id="about"'));
   assert.doesNotMatch(body, /data-picker|class="work-card"|showcase-badge/);
-  assert.equal((body.match(/data-project-tab=/g) || []).length, 6);
+  assert.doesNotMatch(body, /data-project-tab|featured-section|Selected work|IDEAS, OUT IN THE WORLD/);
+  assert.doesNotMatch(body, /assets\/portfolio\//);
+  assert.match(body, /href="portfolio\/"/);
   assert.equal((body.match(/class="pillar-card"/g) || []).length, 3);
   assert.match(body, /<video[^>]+data-hero-video[^>]+muted[^>]+playsinline/);
   assert.match(body, /data-motion-toggle/);
@@ -247,4 +249,24 @@ test('rebrand does not migrate the domain or change inquiry routing', () => {
   assert.match(gs, /DRIVE_FOLDER_ID: "1JtNb25PG7VDk4Nva9An9oCz655TJNQwT"/);
   assert.match(gs, /AQBI Consulting/);
   assert.equal(read('CNAME').trim(), 'sumoaisolutions.com');
+});
+
+test('homepage has a real infinity mark and clean branded pillar panels', () => {
+  const html = read('index.html');
+  assert.match(html, /class="button-infinity"/);
+  assert.equal((html.match(/class="pillar-wordmark"/g) || []).length, 3);
+  assert.doesNotMatch(html, /button-orbit|media\/data-flow\.svg|id="portfolioPreviewModal"/);
+  assert.match(html, /media\/business-analytics\.webp/);
+  assert.doesNotMatch(read('assets/brand/aqbi-infinity.svg'), /<ellipse|<circle/);
+  assert.equal((read('assets/brand/aqbi-infinity.svg').match(/<path\b/g) || []).length, 1);
+  assert.doesNotMatch(read('script.js'), /initFeaturedProjects|data-project-tab/);
+});
+
+test('AQBI uses a consistent blue and teal brand palette', () => {
+  for (const file of ['assets/brand/aqbi-logo.svg', 'assets/brand/aqbi-wordmark.svg']) {
+    assert.match(read(file), /#1e3a8a/);
+    assert.match(read(file), /#2563eb/);
+    assert.match(read(file), /#008b8b/);
+    assert.doesNotMatch(read(file), /#ff5227|#ff9d49|#9a73d8/);
+  }
 });

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="36" viewBox="0 0 80 36" fill="none">
+  <title>Infinity</title>
+  <defs><linearGradient id="infinity" x1="6" y1="6" x2="74" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#8fafff"/><stop offset=".5" stop-color="#75c0ff"/><stop offset="1" stop-color="#5fe0c8"/></linearGradient></defs>
+  <path d="M40 18C30 4 25 5 18 5C0 5 0 31 18 31C30 31 50 5 62 5C80 5 80 31 62 31C55 31 50 32 40 18Z" stroke="url(#infinity)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -33,15 +33,16 @@ AQBI Consulting helps businesses bring ideas to life and make everyday work simp
 
 ## The Website
 
-A light, image-led presentation with a centered AQBI wordmark, a full-width moving train hero, frosted panels for the three AQBI pillars, and restrained orange-to-blue accents. The reference informs the visual structure, while the logo, copy, illustrations, and licensed media belong to this implementation.
+A light, image-led presentation with a centered AQBI wordmark, a full-width moving train hero, frosted panels with clean AQBI wordmarks for the three business pillars, and restrained navy, cobalt, and teal accents. The reference informs the visual structure, while the logo, copy, illustrations, and licensed media belong to this implementation.
 
 - **Responsive navigation:** centered branding on desktop; a compact, keyboard-accessible menu on phones.
 - **Native hero motion:** silent, looping video with a visible pause control, a smaller mobile file, and a static poster fallback.
 - **Image zoom:** slow hover zooms on desktop and gentle image drift on touch devices.
 - **Services:** eight clickable offerings that open the same consultation form with the topic selected.
-- **Selected work:** six manual project selectors, with only the selected preview displayed.
-- **Portfolio:** filters, local screenshot previews in a dialog, live-site links, and consultation buttons.
+- **Portfolio:** a separate page with filters, local screenshot previews in a dialog, live-site links, and consultation buttons. Project thumbnails are not loaded on the homepage.
 - **Accessibility:** reduced-motion and data-saver support, keyboard focus management, and no background interactions while a dialog is open.
+
+The main hero button uses a single continuous infinity mark. The service panels use photography, including a business analytics scene, instead of abstract diagrams.
 
 The video pauses outside the viewport and in hidden tabs. Reduced-motion and data-saver visitors see the poster by default and can explicitly choose to play. Mobile autoplay also depends on browser and battery-saving settings. No decorative 3D runtime, iframe previews, external fonts, or animation framework is required.
 
@@ -67,7 +68,7 @@ A build-free static website hosted on GitHub Pages. No application server or pac
 | `index.html` | Homepage, inquiry form, project preview dialog |
 | `portfolio/index.html` | Project gallery with filters and previews |
 | `style.css` | Shared design, responsive layouts, dialogs, reduced-motion rules |
-| `script.js` | Mobile navigation, native video controls, selected projects, filters, dialogs, scroll reveals, form submission, conversion event |
+| `script.js` | Mobile navigation, native video controls, filters, dialogs, scroll reveals, form submission, conversion event |
 | `assets/brand/` | Original AQBI wordmarks and favicon |
 | `assets/media/` | Optimized train video, posters, photography, illustrations, and license credits |
 | `assets/icons.svg` | Shared icon sprite |
@@ -85,7 +86,7 @@ A build-free static website hosted on GitHub Pages. No application server or pac
 
 ### Brand
 
-Off-white surfaces, dark ink typography, restrained glass panels, and an orange-to-blue ribbon identity inspired by the supplied AQBI sketches. Manrope handles body copy; Syncopate supplies wide editorial headings. All font files are self-hosted.
+Off-white surfaces, dark ink typography, restrained glass panels, and a navy-to-cobalt-to-teal ribbon identity inspired by the supplied AQBI sketches. Manrope handles body copy; Syncopate supplies wide editorial headings. All font files are self-hosted.
 
 Media sources and usage notes are in [assets/media/CREDITS.md](assets/media/CREDITS.md). The train and photography are licensed stock, not DXC assets. The AQBI logo and workflow illustrations are original SVGs. Historical SUMO sketches remain in the repository but are not used by the public pages.
 
