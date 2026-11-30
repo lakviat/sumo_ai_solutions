@@ -29,6 +29,6 @@ jobs:
       - name: Notify IndexNow after deployment
         if: >-
           github.repository == 'lakviat/sumo_ai_solutions' &&
-          (github.event_name == 'workflow_dispatch' ||
+          ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
           (github.event_name == 'page_build' && github.event.build.status == 'built'))
         run: node scripts/submit-indexnow.cjs

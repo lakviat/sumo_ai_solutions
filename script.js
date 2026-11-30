@@ -229,7 +229,7 @@
       : projectDescription;
 
     return {
-      source: window.location.hostname || "sumoaisolutions.com",
+      source: window.location.hostname || "aqbiconsulting.com",
       pageUrl: window.location.href,
       firstName: firstName,
       lastName: lastName,

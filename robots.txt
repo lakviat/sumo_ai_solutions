@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sumoaisolutions.com/sitemap.xml
+Sitemap: https://aqbiconsulting.com/sitemap.xml
