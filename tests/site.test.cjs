@@ -216,7 +216,7 @@ test('shared assets use one cache version on both pages', () => {
 test('sitemap includes only deployed pages and site verification remains intact', () => {
   const sitemap = read('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-  assert.deepEqual(urls, ['https://sumoaisolutions.com/', 'https://sumoaisolutions.com/portfolio/']);
+  assert.deepEqual(urls, ['https://aqbiconsulting.com/', 'https://aqbiconsulting.com/portfolio/']);
   const dates = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map(m => m[1]);
   assert.equal(dates.length, urls.length);
   for (const date of dates) {
@@ -242,13 +242,18 @@ test('native hero motion is lightweight, responsive, and has an accessible fallb
   assert.doesNotMatch(js, /initDotField|initShowcase|updateScrollDistances/);
 });
 
-test('rebrand does not migrate the domain or change inquiry routing', () => {
+test('domain migration preserves previous brand identity and inquiry routing', () => {
   const gs = read('backend/consultation-handler.gs');
   assert.equal(graph('index.html')[0].alternateName, 'SUMO AI Solutions');
   assert.match(gs, /RECIPIENT_EMAIL: "lakviat@gmail.com"/);
   assert.match(gs, /DRIVE_FOLDER_ID: "1JtNb25PG7VDk4Nva9An9oCz655TJNQwT"/);
   assert.match(gs, /AQBI Consulting/);
-  assert.equal(read('CNAME').trim(), 'sumoaisolutions.com');
+  assert.equal(read('CNAME').trim(), 'aqbiconsulting.com');
+  assert.ok(gs.includes('payload.source || "aqbiconsulting.com"'));
+  assert.ok(read('script.js').includes('window.location.hostname || "aqbiconsulting.com"'));
+  for (const file of [...pages, 'script.js', 'backend/consultation-handler.gs', 'sitemap.xml', 'robots.txt']) {
+    assert.ok(!read(file).includes('sumoaisolutions.com'), 'Old domain remains in ' + file);
+  }
 });
 
 test('homepage has a real infinity mark and clean branded pillar panels', () => {

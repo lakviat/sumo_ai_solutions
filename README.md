@@ -8,9 +8,9 @@ AQBI Consulting helps businesses bring ideas to life and make everyday work simp
 
 **AQBI stands for Automation, Quality, and Business Intelligence.** Based in **Miami, Florida**, we work with clients worldwide, from independent business owners to growing teams.
 
-[Visit our website](https://sumoaisolutions.com/) | [Explore our portfolio](https://sumoaisolutions.com/portfolio/)
+[Visit our website](https://aqbiconsulting.com/) | [Explore our portfolio](https://aqbiconsulting.com/portfolio/)
 
-> We are rebranding from SUMO AI Solutions. The current domain remains in use until the new AQBI domain is ready.
+> Migration target: **aqbiconsulting.com** (with the “i” in AQBI). The website design and visible wording are preserved. Applying these source changes does not itself complete DNS, HTTPS, or search-engine verification.
 
 ## What We Do
 
@@ -127,15 +127,85 @@ The site does not include a Meta Pixel. If you're running Instagram ads, adding 
 
 ### Deployment
 
-Publish the repository root from `main` using the existing GitHub Pages configuration. Both HTML files use the same versioned CSS and JavaScript URLs (`?v=…`); update them together when changing shared assets.
+Publish the repository root from `main` using the existing GitHub Pages configuration: **Deploy from a branch → main → / (root)**. GitHub Pages performs the deployment; `.github/workflows/search-discovery.yml` runs the checks and post-deployment search notifications. This is a build-free static site, so no package installation, framework build, or separate deployment workflow is needed. Both HTML files use the same versioned CSS and JavaScript URLs (`?v=…`); update them together when changing shared assets.
 
 ### Domain Migration
 
-Do not change `CNAME` until the new domain and its DNS are ready. At migration, update canonical and sharing URLs, JSON-LD identifiers, the sitemap, robots sitemap URL, backend source reporting, IndexNow verification, and search-engine properties together. Arrange permanent redirects from the old domain with a host that supports them. Keep the previous brand as an alternate organization name during the transition.
+The target is **https://aqbiconsulting.com/**. Do not use `aqbconsulting.com` (without the “i”); it is a different domain. The migration updates both pages' canonical, Open Graph and Twitter image URLs, all JSON-LD identifiers and URLs, `CNAME`, sitemap, robots sitemap URL, inquiry source fallbacks, and IndexNow expectations. The legacy organization alias `SUMO AI Solutions` remains. No visible site wording, browser titles, styles, images, videos, form destinations, or tracking IDs change.
+
+#### Verified starting state (November 30, 2026)
+
+- Repository: `lakviat/sumo_ai_solutions`; GitHub Pages publishes `main` from `/` and currently uses `sumoaisolutions.com`.
+- `aqbiconsulting.com` uses GoDaddy nameservers `ns13.domaincontrol.com` and `ns14.domaincontrol.com`.
+- Its apex currently resolves to GoDaddy parking addresses `15.197.148.33` and `3.33.130.190`; `www` currently aliases `aqbiconsulting.com`.
+- These are starting observations, not confirmation of the completed migration. Domain ownership checks, DNS cutover, HTTPS issuance, redirects, and search indexing must be completed separately.
+
+#### 1. Verify the domain in GitHub
+
+1. Sign into GitHub as `lakviat` and open [account Settings → Pages](https://github.com/settings/pages). This is the account settings page, not repository settings.
+2. Choose **Add a domain**, enter `aqbiconsulting.com`, and copy the TXT verification value GitHub generates.
+3. In GoDaddy, open **Domain Portfolio → aqbiconsulting.com → DNS → DNS Records → Add New Record**. Add **TXT**, Name **`_github-pages-challenge-lakviat`**, Value **the exact value from GitHub**, TTL **1 Hour**. Use GitHub's displayed record name if it differs; GoDaddy appends `.aqbiconsulting.com` to the Name field.
+4. Return to GitHub and choose **Verify** after the TXT record propagates. Keep the TXT record afterward. No token is supplied in this repository because GitHub generates it for the account.
+
+Reference: [GitHub domain verification](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
+
+#### 2. Activate the prepared repository changes
+
+1. Merge the migration branch into `main` when ready to switch domains. Changing `CNAME` moves the live Pages site's domain, so coordinate this with the following DNS step and old-domain redirects.
+2. Open [repository Settings → Pages](https://github.com/lakviat/sumo_ai_solutions/settings/pages).
+3. Keep **Source: Deploy from a branch**, **Branch: main**, **Folder: / (root)**.
+4. Set or confirm **Custom domain: `aqbiconsulting.com`** and select **Save**. The root `CNAME` must contain exactly that hostname, without `https://`, `www`, a slash, or a path. Confirm the setting before pointing DNS to GitHub.
+5. Wait for the **pages build and deployment** workflow to succeed. The **Search discovery** notification may fail until the new domain resolves correctly; rerun it after DNS and HTTPS work.
+
+#### 3. Replace the parked GoDaddy records
+
+On the **DNS Records** screen in the supplied screenshots, edit the **A / @ / Parked** row to the first address below. Use **Add New Record** for the remaining three A records. Edit the existing **CNAME / www** row to the value below; do not add a second `www` record.
+
+| Type | Name | Value / Data | TTL |
+| --- | --- | --- | --- |
+| A | @ | 185.199.108.153 | 1 Hour |
+| A | @ | 185.199.109.153 | 1 Hour |
+| A | @ | 185.199.110.153 | 1 Hour |
+| A | @ | 185.199.111.153 | 1 Hour |
+| CNAME | www | lakviat.github.io | 1 Hour |
+
+Use only `lakviat.github.io` for `www`: no `https://`, trailing path, or `sumo_ai_solutions`. Remove any remaining parked or conflicting apex A/AAAA records. The initial check found no apex AAAA records; IPv6 records are optional. Keep **NS**, **SOA**, **`_domainconnect`**, **`_dmarc`**, verification TXT records, and any email records. Do not change nameservers or add domain forwarding for the new domain.
+
+Save all changes. GoDaddy says changes commonly take effect within an hour but can take up to 48 hours globally. GitHub will redirect `www.aqbiconsulting.com` to the configured apex domain once both are configured.
+
+References: [GitHub custom-domain DNS values](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), [GoDaddy A records](https://www.godaddy.com/help/add-an-a-record-19238), [GoDaddy CNAME records](https://www.godaddy.com/help/add-a-cname-record-19236).
+
+#### 4. Finish HTTPS and verify the live site
+
+Return to repository **Settings → Pages**, confirm the DNS check succeeds, wait for certificate provisioning, then enable **Enforce HTTPS**. GitHub notes this option can take up to 24 hours to become available. Check that:
+
+- `https://aqbiconsulting.com/` and `https://aqbiconsulting.com/portfolio/` return the expected pages over valid HTTPS.
+- `https://www.aqbiconsulting.com/` redirects to the apex; HTTP URLs redirect to HTTPS.
+- Page source contains the new canonical and OG URLs, and the social preview image loads.
+- `/robots.txt`, `/sitemap.xml`, `/indexnow-key.txt`, and `/googlebb0f81e2e8e23f9a.html` are reachable.
+- The portfolio, media, navigation, and consultation form work. A real form submission sends a business inquiry and records an ad conversion; use a mock for automated testing.
+
+In [Actions → Search discovery](https://github.com/lakviat/sumo_ai_solutions/actions/workflows/search-discovery.yml), run the workflow on **main** after HTTPS is ready. A successful IndexNow submission is a receipt, not proof of indexing.
+
+#### 5. Transfer search discovery and old URLs
+
+1. Open [Google Search Console](https://search.google.com/search-console/), choose **Add property → Domain**, and enter **`aqbiconsulting.com`** without a URL prefix.
+2. Copy Google's generated TXT value into GoDaddy: **Type TXT**, **Name @**, **Value `google-site-verification=…` exactly as Google provides**, **TTL 1 Hour**. Keep other TXT records. Return to Search Console and choose **Verify**. This token is separate from GitHub's TXT token.
+3. Once the site is live, open **Sitemaps** and submit **`https://aqbiconsulting.com/sitemap.xml`**.
+4. Use **URL inspection → Test live URL → Request indexing** for the homepage and `/portfolio/`. Check Page indexing and Google's selected canonical after recrawling. Retain the existing HTML verification file; its presence alone does not verify the new Domain property.
+5. Verify or import the new property in [Bing Webmaster Tools](https://www.bing.com/webmasters/), submit the same sitemap, and inspect both pages.
+6. Keep ownership of `sumoaisolutions.com` and arrange permanent **301/308 redirects** for the apex and `www`, HTTP and HTTPS, preserving each path and query string. For example, the old `/portfolio/` must go to the new `/portfolio/`, not the homepage. GitHub Pages supports one custom domain plus its `www` counterpart; changing `CNAME` does not create redirects from a second custom domain. Use an old-domain host or redirect service that supports HTTPS and path preservation, and test its responses. DNS aliases alone do not provide HTTP redirects.
+7. After verifying both old and new Search Console properties and testing redirects, open the old property's **Settings → Change of Address**, select the new property, and complete Google's checks. Google's Change of Address tool treats `www` as a separate subdomain; verify and migrate old subdomain variants as instructed in [its documentation](https://support.google.com/webmasters/answer/9370220). Keep redirects for at least a year, preferably longer. Update genuine social profiles, advertising destination URLs, and external business links separately.
+
+References: [Google ownership verification](https://support.google.com/webmasters/answer/9008080), [Google site-move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
+
+#### Backend source reporting
+
+The frontend reports the actual page hostname, so inquiries from the new domain already carry the new source. The backend file's fallback is also updated. To apply it to the hosted Google Apps Script, copy `backend/consultation-handler.gs` into the existing Apps Script project, then choose **Deploy → Manage deployments → Edit → New version → Deploy** for the existing web-app deployment. Keep the existing deployment URL. Editing this repository does not update the separately hosted Apps Script deployment.
 
 ### Search and AI Discoverability
 
-The canonical site is **https://sumoaisolutions.com/**. The pages contain their text, metadata, and JSON-LD in the delivered HTML, without requiring JavaScript. `robots.txt` allows all crawlers, including Googlebot, bingbot, OpenAI's OAI-SearchBot, and other AI search crawlers. Keep public pages crawlable and snippets enabled; a crawler permission is not proof of indexing.
+The canonical site is **https://aqbiconsulting.com/**. The pages contain their text, metadata, and JSON-LD in the delivered HTML, without requiring JavaScript. `robots.txt` allows all crawlers, including Googlebot, bingbot, OpenAI's OAI-SearchBot, and other AI search crawlers. Keep public pages crawlable and snippets enabled; a crawler permission is not proof of indexing.
 
 Titles, visible descriptions, and linked `Organization`, `WebSite`, `WebPage`, `Service`, and portfolio data describe the same business and content. Do not invent business addresses, reviews, or external `sameAs` profiles. Keyword tags are retained as brief service summaries, not a discovery mechanism: [Google does not use the keywords meta tag for indexing or ranking](https://developers.google.com/search/docs/crawling-indexing/special-tags#unsupported).
 
@@ -143,7 +213,7 @@ Titles, visible descriptions, and linked `Organization`, `WebSite`, `WebPage`, `
 
 | Platform | Required owner action |
 | --- | --- |
-| [Google Search Console](https://search.google.com/search-console/) | Add or open the exact `https://sumoaisolutions.com/` URL-prefix property, or verify the domain property through DNS. Preserve the existing Google verification HTML file. Submit `https://sumoaisolutions.com/sitemap.xml`, inspect both canonical page URLs, run the live test, and request indexing. Review Page indexing, Google's selected canonical, Manual actions, and Security issues for any reported exclusion. |
+| [Google Search Console](https://search.google.com/search-console/) | Add or open the exact `https://aqbiconsulting.com/` URL-prefix property, or verify the domain property through DNS. Preserve the existing Google verification HTML file. Submit `https://aqbiconsulting.com/sitemap.xml`, inspect both canonical page URLs, run the live test, and request indexing. Review Page indexing, Google's selected canonical, Manual actions, and Security issues for any reported exclusion. |
 | [Bing Webmaster Tools](https://www.bing.com/webmasters/) | Verify the domain, or import an already verified Search Console property. Submit the same sitemap and inspect both URLs. Bing indexing also supports discovery in Microsoft search experiences; it does not guarantee a Copilot citation. |
 | Business profiles and references | Link the canonical domain from genuine business/social profiles and relevant client credits where agreed. Keep the company name and location consistent. Only create a Google Business Profile or Bing Places listing if the business meets that platform's eligibility rules; do not invent a public office address. |
 | AI search | Keep search crawlers allowed and useful business information visible. [Google AI Overviews and AI Mode use ordinary SEO requirements](https://developers.google.com/search/docs/appearance/ai-features), not a special AI text file or special schema. [OAI-SearchBot controls OpenAI search crawling](https://developers.openai.com/api/docs/bots); GPTBot training permissions are a separate setting. |
@@ -156,7 +226,7 @@ The `Search discovery` workflow checks pull requests and pushes to `main`. After
 
 `indexnow-key.txt` is a deliberately public ownership challenge, not an account credential. Keep it deployed at the root and do not rotate it on every run. Notifications help Bing and other participating engines discover updates; they do not submit URLs to Google or guarantee indexing. HTTP 202 means ownership verification is still pending, not that indexing succeeded. Missing or mismatched deployed keys and API failures fail the workflow visibly.
 
-After deployment, the workflow can also be run manually from GitHub Actions. To send a notification locally with Node.js 24 or newer:
+After deployment, the workflow can also be run manually from GitHub Actions on `main`. Manual runs on other branches perform checks only and do not send IndexNow notifications. To send a notification locally with Node.js 24 or newer:
 
 ```sh
 node scripts/submit-indexnow.cjs
@@ -166,4 +236,4 @@ When public content changes, update the corresponding sitemap `lastmod` to the a
 
 ## Start a Conversation
 
-Use **Book a consultation** on [sumoaisolutions.com](https://sumoaisolutions.com/). Tell us what you're building, what needs improving, or where you could use a hand.
+Use **Book a consultation** on [aqbiconsulting.com](https://aqbiconsulting.com/). Tell us what you're building, what needs improving, or where you could use a hand.

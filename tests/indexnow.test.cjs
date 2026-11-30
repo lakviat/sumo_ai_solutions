@@ -4,12 +4,12 @@ const { getSubmission, submitIndexNow } = require('../scripts/submit-indexnow.cj
 
 test('IndexNow payload uses the canonical sitemap and public ownership file', () => {
   const submission = getSubmission();
-  assert.equal(submission.host, 'sumoaisolutions.com');
+  assert.equal(submission.host, 'aqbiconsulting.com');
   assert.match(submission.key, /^[a-zA-Z0-9-]{8,128}$/);
-  assert.equal(submission.keyLocation, 'https://sumoaisolutions.com/indexnow-key.txt');
+  assert.equal(submission.keyLocation, 'https://aqbiconsulting.com/indexnow-key.txt');
   assert.deepEqual(submission.urlList, [
-    'https://sumoaisolutions.com/',
-    'https://sumoaisolutions.com/portfolio/'
+    'https://aqbiconsulting.com/',
+    'https://aqbiconsulting.com/portfolio/'
   ]);
 });
 

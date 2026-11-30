@@ -1,7 +1,7 @@
 /**
  * AQBI Consulting - Consultation Handler
  * Recipient: lakviat@gmail.com
- * Source: sumoaisolutions.com
+ * Source: aqbiconsulting.com
  *
  * Deployment notes:
  * 1. Google Drive folder ID is already set below.
@@ -152,7 +152,7 @@ function buildSubmissionRecord_(payload, attachmentInfos) {
 
   return {
     submittedAt: new Date().toISOString(),
-    source: String(payload.source || "sumoaisolutions.com").trim(),
+    source: String(payload.source || "aqbiconsulting.com").trim(),
     pageUrl: String(payload.pageUrl || "").trim(),
     firstName: firstName,
     lastName: lastName,
