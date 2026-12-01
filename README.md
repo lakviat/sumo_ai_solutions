@@ -110,6 +110,16 @@ node --test tests/*.test.cjs
 
 Also review desktop and mobile layouts, keyboard navigation, reduced-motion mode, every consultation trigger, and every portfolio preview. Test the form with a mocked endpoint to avoid sending test emails or recording artificial ad conversions.
 
+### Social and direct contact
+
+Both public pages include a floating WhatsApp link, contact-section options, footer social links, and a WhatsApp alternative in the consultation dialog. The existing consultation form remains available. WhatsApp opens a prefilled draft; the visitor chooses whether to send it.
+
+- WhatsApp Business: `+1 (754) 703-7991` — `https://wa.me/17547037991`
+- Instagram: `https://www.instagram.com/aqbi_consulting/`
+- Facebook: `https://www.facebook.com/profile.php?id=61592509304034`
+
+These owner-supplied profiles are also linked from the organization's structured data. The Facebook edit/tracking parameters and Instagram language parameter are omitted. TikTok can be added when its profile URL is provided. No social embeds or extra tracking scripts are loaded.
+
 ### Inquiry Form
 
 Every consultation button, service card, and "Build something similar" button opens the same form. Buttons can pre-select an interest (website, mobile app, AI & automation, something else). The payload keeps all previous fields (`firstName`, `lastName`, `fullName`, `email`, `phone`, `message`, `projectDescription`, `attachments`, `source`, `pageUrl`, `interest`, `topic`). The chosen interest and starting point are also written at the top of `message`, so they show up in the existing email without backend changes.
