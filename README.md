@@ -117,8 +117,9 @@ Both public pages include a floating WhatsApp link, contact-section options, foo
 - WhatsApp Business: `+1 (754) 703-7991` — `https://wa.me/17547037991`
 - Instagram: `https://www.instagram.com/aqbi_consulting/`
 - Facebook: `https://www.facebook.com/profile.php?id=61592509304034`
+- TikTok: `https://www.tiktok.com/@aqbi_consulting`
 
-These owner-supplied profiles are also linked from the organization's structured data. The Facebook edit/tracking parameters and Instagram language parameter are omitted. TikTok can be added when its profile URL is provided. No social embeds or extra tracking scripts are loaded.
+These owner-supplied profiles are also linked from the organization's structured data. The Facebook edit/tracking parameters and Instagram/TikTok language parameters are omitted. No social embeds or extra tracking scripts are loaded.
 
 ### Inquiry Form
 
