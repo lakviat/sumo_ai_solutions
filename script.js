@@ -47,8 +47,8 @@
   }
 
   /* ---------------------------------------------------------------
-   * Consultation form (submission logic preserved from the previous
-   * version: same endpoint, payload fields, limits, and conversion).
+   * Consultation form: keep customer details until the server confirms
+   * acceptance. Never retry automatically after an unreadable response.
    * ------------------------------------------------------------- */
 
   function getFileExtension(fileName) {
@@ -244,7 +244,7 @@
     };
   }
 
-  async function postConsultationPayload(endpoint, payload, mode) {
+  async function postConsultationPayload(endpoint, payload) {
     const controller = typeof AbortController === "function" ? new AbortController() : null;
     const timeoutId = controller
       ? window.setTimeout(function () {
@@ -255,22 +255,13 @@
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        mode: mode,
+        mode: "cors",
         headers: {
           "Content-Type": "text/plain;charset=utf-8"
         },
         body: JSON.stringify(payload),
         signal: controller ? controller.signal : undefined
       });
-
-      if (mode === "no-cors") {
-        return {
-          success: true,
-          opaque: true,
-          message:
-            "Consultation request sent. The browser could not read the Google Apps Script confirmation, but the request was submitted."
-        };
-      }
 
       let data = null;
 
@@ -282,14 +273,17 @@
 
       if (!response.ok || !data || data.success !== true) {
         throw new Error(
-          (data && data.message) || "The consultation request could not be processed."
+          (data && data.message) ||
+            "We couldn't confirm your request. Your details are still here. Please contact us on WhatsApp above before sending again."
         );
       }
 
       return data;
     } catch (error) {
-      if (error && error.name === "AbortError") {
-        throw new Error("The consultation request timed out. Please try again.");
+      if (error && (error.name === "AbortError" || error.name === "TypeError")) {
+        throw new Error(
+          "We couldn't confirm your request. Your details are still here. Please contact us on WhatsApp above before sending again."
+        );
       }
 
       throw error;
@@ -309,20 +303,7 @@
       );
     }
 
-    try {
-      return await postConsultationPayload(endpoint, payload, "cors");
-    } catch (error) {
-      const isCorsLikeError =
-        error &&
-        (error.name === "TypeError" ||
-          /fetch|cors|network/i.test(String(error.message || "")));
-
-      if (!isCorsLikeError) {
-        throw error;
-      }
-
-      return postConsultationPayload(endpoint, payload, "no-cors");
-    }
+    return postConsultationPayload(endpoint, payload);
   }
 
   /* ---------------------------------------------------------------

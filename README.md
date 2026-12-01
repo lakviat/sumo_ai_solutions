@@ -129,10 +129,22 @@ Every consultation button, service card, and "Build something similar" button op
 
 - Google Ads base tag `AW-17948229197` on both public pages.
 - Lead conversion `AW-17948229197/VZTvCKPwzogcEM38sO5C`, fired after a successful submission.
-- Google Apps Script endpoint, attachment limits, and submission flow.
+- Google Apps Script endpoint, attachment limits, and payload fields. Only a readable server response with `success: true` clears the form and records a conversion. Failed, timed-out, or unreadable responses preserve the visitor's details; there is no automatic resend.
 - Canonical URLs, structured data, sitemap, and Google verification file.
 
-The backend source now uses AQBI branding in notification emails. To update email branding in the **deployed** Google Apps Script, copy the updated `backend/consultation-handler.gs` into the existing project and publish a new version of its existing deployment. The endpoint, recipient, Drive folder, attachment limits, and payload are unchanged; the current deployment remains usable.
+The backend source uses AQBI branding and includes the visitor's phone, interest, and page URL. Notifications go to `lakviat@gmail.com`; Reply addresses the visitor. Attachments are saved to the existing Drive folder and linked in the email. Spreadsheet logging remains disabled (`SPREADSHEET_ID` is empty). The website does not send an automatic customer acknowledgment email.
+
+#### Activate the Google Apps Script email handler
+
+1. Sign in to [Google Apps Script](https://script.google.com/home) as the owner of the existing Sumo project, and rename that project to **AQBI Consulting** if desired. Renaming does not change its deployment URL or activate new code.
+2. Replace the old handler code with the complete contents of `backend/consultation-handler.gs` and save. Keep only one copy of `CONFIG`, `doGet`, and `doPost` in the project. Keep the existing recipient and Drive folder; the deploying account must have permission to create files in that folder.
+3. Choose **Deploy → Manage deployments**, select the existing Web app deployment, click **Edit** (pencil), then choose **Version → New version**. Set **Execute as → Me** and **Who has access → Anyone**, including visitors who are not signed in. Click **Deploy** and authorize the required Mail and Drive permissions. Google Sheets permissions may also be requested because the source includes optional logging. See [Google's web-app guide](https://developers.google.com/apps-script/guides/web) and [updating a deployment](https://developers.google.com/apps-script/concepts/deployments#edit_a_versioned_deployment).
+4. Preserve the existing Web app URL ending in `/exec`. If Google requires a new deployment to change access, use **Deploy → New deployment → Web app** with the same settings, then replace `data-endpoint` in both `index.html` and `portfolio/index.html` with that new `/exec` URL. Do not use the `/dev` test URL.
+5. Open the `/exec` URL in an incognito/private window while signed out. The new handler should show JSON containing `service: "AQBI Consulting inquiries"`, `version: "2026-12-01"`, and `message: "Endpoint is reachable. No email has been sent."` This only checks public reachability. An access-denied or sign-in screen means public access still needs correction. `Script function not found: doGet` means the old handler/version is still deployed.
+6. Submit one clearly labeled test through the actual website, using your own contact email and no attachment first. Confirm **New Inquiry: [test name] | AQBI Consulting** arrives at `lakviat@gmail.com` (check Spam), includes the correct phone and source, and has the visitor's address as Reply-To. This is a real email and a confirmed submission records the site's existing Google Ads conversion. Then test a small attachment and confirm its Drive link opens for the owner. Keep uploaded files private; public folder sharing is not required.
+7. For failures, inspect **Executions** in Apps Script. The handler catches delivery errors and returns `success: false`, so inspect execution logs as well as the status. Browser confirmation means the handler accepted the request after the mail call; the inbox receipt is the delivery check.
+
+Editing or pushing this repository does not publish Google Apps Script. Until the owner deploys and tests the handler, email delivery remains unverified. The website preserves entered details and offers WhatsApp when it cannot confirm acceptance.
 
 The site does not include a Meta Pixel. If you're running Instagram ads, adding the Meta Pixel (and a `Lead` event alongside the Google conversion) will let Meta optimize for form submissions. That needs the Pixel ID from Meta Events Manager.
 

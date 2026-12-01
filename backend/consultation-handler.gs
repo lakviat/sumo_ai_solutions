@@ -6,7 +6,7 @@
  * Deployment notes:
  * 1. Google Drive folder ID is already set below.
  * 2. Optionally paste a Google Sheets ID into CONFIG.SPREADSHEET_ID.
- * 3. Deploy this Apps Script as a Web App with access set so your website can submit to it.
+ * 3. Deploy as a Web App: Execute as Me; Who has access: Anyone (including signed-out visitors).
  * 4. Paste the deployed Web App URL into the data-endpoint attribute of the consultation form
  *    in index.html and portfolio/index.html.
  */
@@ -29,6 +29,17 @@ const CONFIG = {
     "application/octet-stream"
   ]
 };
+
+// A signed-out visit checks public access without creating files or sending email.
+// This response confirms reachability only, not email delivery or Drive permissions.
+function doGet() {
+  return jsonResponse_(200, {
+    success: true,
+    service: "AQBI Consulting inquiries",
+    version: "2026-12-01",
+    message: "Endpoint is reachable. No email has been sent."
+  });
+}
 
 function doPost(e) {
   try {
@@ -196,9 +207,27 @@ function sendSubmissionEmail_(submission) {
     escapeHtml_(submission.submittedAt) +
     "</small></p>";
 
+  const body = [
+    "AQBI Consulting - New Web Inquiry",
+    "Name: " + submission.fullName,
+    "Email: " + submission.email,
+    "Phone: " + submission.phone,
+    "Project details:\n" + submission.message,
+    "Attachments (Saved to Drive):\n" + (submission.attachments.length
+      ? submission.attachments.map(function (attachment) {
+          return attachment.name + ": " + attachment.url;
+        }).join("\n")
+      : "No attachments uploaded."),
+    "Source: " + submission.source,
+    "Page: " + (submission.pageUrl || "N/A"),
+    "Submitted: " + submission.submittedAt
+  ].join("\n\n");
+
   MailApp.sendEmail({
     to: CONFIG.RECIPIENT_EMAIL,
+    replyTo: submission.email,
     subject: subject,
+    body: body,
     htmlBody: htmlBody,
     name: "AQBI Web Notifications"
   });
