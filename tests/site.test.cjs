@@ -8,7 +8,7 @@ const pages = ['index.html', 'portfolio/index.html'];
 const origin = 'https://' + read('CNAME').trim();
 const meta = (html, name) => html.match(new RegExp('<meta\\s+(?:name|property)="' + name + '"\\s+content="([^"]*)"'))?.[1].replace(/&amp;/g, '&');
 const graph = file => JSON.parse(read(file).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-const endpoint = 'https://script.google.com/macros/s/AKfycbzSDoKrP5WWN14kzDUCTtE5N9jBej-nVHb2ZEJLPkccyhfFOqykzQCnPzPtrISZbTLETw/exec';
+const endpoint = 'https://script.google.com/macros/s/AKfycbwC7JuIvHCB4WIWIBDHa5og5g4dE6Yz-jvlU4TQDtH2-sE7tCBYJiFDcxmnk09lG967Ag/exec';
 
 for (const file of pages) {
   const html = read(file);
