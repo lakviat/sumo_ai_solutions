@@ -88,7 +88,7 @@ A build-free static website hosted on GitHub Pages. No application server or pac
 
 Off-white surfaces, dark ink typography, restrained glass panels, and a navy-to-cobalt-to-teal ribbon identity inspired by the supplied AQBI sketches. Manrope handles body copy; Syncopate supplies wide editorial headings. All font files are self-hosted.
 
-Media sources and usage notes are in [assets/media/CREDITS.md](assets/media/CREDITS.md). The train and photography are licensed stock, not DXC assets. The AQBI logo and workflow illustrations are original SVGs. Historical SUMO sketches remain in the repository but are not used by the public pages.
+Media sources and usage notes are in [assets/media/CREDITS.md](assets/media/CREDITS.md). The train and photography are licensed stock, not DXC assets. The AQBI logo and workflow illustrations are original SVGs. Historical SUMO sketches remain in the repository but are not used by the public pages. The old `assets/favicon-sumo-mark.svg` filename now serves the AQBI icon so migrated icon references do not continue to show the old mark.
 
 ### Local Preview
 
@@ -227,6 +227,18 @@ References: [Google ownership verification](https://support.google.com/webmaster
 The frontend reports the actual page hostname, so inquiries from the new domain already carry the new source. The backend file's fallback is also updated. To apply it to the hosted Google Apps Script, copy `backend/consultation-handler.gs` into the existing Apps Script project, then choose **Deploy → Manage deployments → Edit → New version → Deploy** for the existing web-app deployment. Keep the existing deployment URL. Editing this repository does not update the separately hosted Apps Script deployment.
 
 ### Search and AI Discoverability
+
+#### Search logo and site name
+
+Both pages advertise the existing AQBI icon as a 96×96 PNG, an SVG for compatible browsers, a multi-size `/favicon.ico`, and a 180×180 Apple touch icon. These are exports of `assets/brand/aqbi-icon.svg`, with stable URLs. The organization's structured data points to a 564×200 PNG export of the website's AQBI logo. The existing social-preview image already uses AQBI branding. None of these exports redesigns the visible website.
+
+The `WebSite` name is **AQBI Consulting**, with **AQBI** as its shorter alternative. The organization's historical `SUMO AI Solutions` alias remains to connect the business's old and new identities; it is not the preferred site name. Google chooses displayed names and favicons automatically. Its [favicon guidance](https://developers.google.com/search/docs/appearance/favicon-in-search) lists PNG and ICO as supported formats and recommends stable, crawlable icon URLs; [site-name guidance](https://developers.google.com/search/docs/appearance/site-names) describes the `WebSite` preference.
+
+A December 1, 2026 public check found that the old Sumo domain's apex and `www`, over both HTTP and HTTPS, returned GitHub Pages **404 Site not found**, rather than redirecting. An old Sumo result and icon can remain in Google's index while the migration is incomplete. Updating the new site's files alone cannot create an old-domain redirect. Arrange permanent redirects to the matching AQBI URLs, verify both domains in Google Search Console, and only then submit **Settings → Change of Address** from the old property. See the migration instructions above. A signed-in Search Console verification or Google indexing outcome has not been confirmed by these code changes.
+
+After deployment, use the AQBI property in [Google Search Console](https://search.google.com/search-console) to inspect `https://aqbiconsulting.com/`, choose **Test live URL → Request indexing**, and submit `https://aqbiconsulting.com/sitemap.xml` under **Sitemaps**. Google must recrawl and process the homepage and icon before the result can update; its favicon guide allows several days to several weeks. The search-location line (for example, Hallandale Beach) above results is the searcher's location setting and is separate from the website's published business location. No new business address has been added.
+
+#### Crawlable content and ownership
 
 The canonical site is **https://aqbiconsulting.com/**. The pages contain their text, metadata, and JSON-LD in the delivered HTML, without requiring JavaScript. `robots.txt` allows all crawlers, including Googlebot, bingbot, OpenAI's OAI-SearchBot, and other AI search crawlers. Keep public pages crawlable and snippets enabled; a crawler permission is not proof of indexing.
 
